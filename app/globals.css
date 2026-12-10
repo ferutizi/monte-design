@@ -7,7 +7,6 @@
   --color-ink: #0b2a3a;
   --color-ink-hover: #134a63;
   --color-sand: #f6f3ee;
-  --color-sand-dark: #eae4da;
   --color-line: #d5cec2;
   --color-muted: #4a6170;
   --color-body: #34505f;
@@ -35,9 +34,3 @@
     font: inherit;
   }
 }
-
-/* Mapa ilustrado (placeholder hasta embeber el mapa real) */
-.map-placeholder {
-  background: linear-gradient(180deg, #a9d6e5 0%, #d6ecf1 50%, #f4ede2 50.5%, #e5d7c3 100%);
-}
-

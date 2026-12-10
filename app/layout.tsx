@@ -14,7 +14,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Casa Marea — Alquiler frente al mar",
+  title: "Alquiler frente al mar en Monte Hermoso",
   description:
     "Un departamento luminoso a pasos de la arena, con el mar a la vista y todo listo para descansar.",
 };
