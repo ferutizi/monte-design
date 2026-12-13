@@ -183,7 +183,7 @@ const mapQuery =
   "Costanera 687, B8153 Monte Hermoso, Provincia de Buenos Aires";
 
 const distances = [
-  { place: "Playa", time: "1 min a pie" },
+  { place: "Playa", time: "enfrente" },
   { place: "Centro y restaurantes", time: "5 min a pie" },
   { place: "Supermercado", time: "3 min a pie" },
   { place: "Terminal", time: "10 min en auto" },
@@ -291,8 +291,8 @@ export function CasaMarea() {
             empieza acá.
           </h1>
           <p className="m-0 max-w-[480px] text-[clamp(17px,1.6vw,21px)] leading-normal text-white/90">
-            Un departamento luminoso a pasos de la arena, con el mar a la vista
-            y todo listo para que solo te ocupes de descansar.
+            Un departamento luminoso a pasos de la arena y el mar, listo para
+            que solo te ocupes de descansar.
           </p>
           <BotonesContacto />
         </div>
@@ -316,7 +316,7 @@ export function CasaMarea() {
       </section>
 
       {/* GALLERY */}
-      <section id="galeria" className={`pt-[clamp(64px,9vw,128px)] ${gutter}`}>
+      <section id="galeria" className={`${sectionY} ${gutter}`}>
         <div className="mx-auto flex max-w-[1328px] flex-col gap-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className="m-0 max-w-[820px] font-display text-[clamp(40px,6vw,88px)] font-bold leading-[.95] tracking-[-0.035em]">
@@ -343,7 +343,7 @@ export function CasaMarea() {
       </section>
 
       {/* EL DEPARTAMENTO */}
-      <section id="depto" className={`${sectionY} ${gutter}`}>
+      <section id="depto" className={`bg-white ${sectionY} ${gutter}`}>
         <div className="mx-auto flex max-w-[1328px] flex-wrap items-center gap-[clamp(32px,5vw,80px)]">
           <div className="relative min-h-[640px] flex-[1_1_520px] overflow-hidden rounded-2xl bg-[#E9E4DC]">
             <Image
@@ -361,45 +361,47 @@ export function CasaMarea() {
               Muy luminoso, con vista lateral al mar. Está sobre la Costanera, a
               pasos de la playa y a cinco minutos del centro caminando.
             </p>
-            <ul className="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-[18px] p-0 text-base font-medium">
-              {amenities.map((a) => (
-                <li
-                  key={a.label}
-                  className={`flex items-center gap-3 ${"nuevaFila" in a ? "col-start-1" : ""}`}
-                >
-                  <Icon size={22} className="shrink-0">
-                    {a.icon}
-                  </Icon>
-                  {a.label}
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 rounded-lg border-2 border-accent bg-white px-5 py-2.5 text-base text-ink">
-              {[
-                {
-                  titulo: "Check-in",
-                  hora: "desde las 14 h",
-                  icono: (
-                    <path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5" />
-                  ),
-                },
-                {
-                  titulo: "Check-out",
-                  hora: "de 7 a 10 h",
-                  icono: (
-                    <path d="M15 17l5-5-5-5M20 12H8M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5" />
-                  ),
-                },
-              ].map((h) => (
-                <div key={h.titulo} className="flex items-center gap-3">
-                  <Icon size={22} className="shrink-0 text-accent">
-                    {h.icono}
-                  </Icon>
-                  <span>
-                    <span className="font-semibold">{h.titulo}</span> {h.hora}
-                  </span>
-                </div>
-              ))}
+            <div className="flex flex-col gap-[18px]">
+              <ul className="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-[18px] p-0 text-base font-medium">
+                {amenities.map((a) => (
+                  <li
+                    key={a.label}
+                    className={`flex items-center gap-3 ${"nuevaFila" in a ? "col-start-1" : ""}`}
+                  >
+                    <Icon size={22} className="shrink-0">
+                      {a.icon}
+                    </Icon>
+                    {a.label}
+                  </li>
+                ))}
+              </ul>
+              <div className="grid grid-cols-2 items-center gap-x-6 rounded-lg border-2 border-accent bg-white px-5 py-2.5 text-base text-ink">
+                {[
+                  {
+                    titulo: "Check-in",
+                    hora: "14hs",
+                    icono: (
+                      <path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5" />
+                    ),
+                  },
+                  {
+                    titulo: "Check-out",
+                    hora: "10hs",
+                    icono: (
+                      <path d="M15 17l5-5-5-5M20 12H8M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5" />
+                    ),
+                  },
+                ].map((h) => (
+                  <div key={h.titulo} className="flex items-center gap-3">
+                    <Icon size={22} className="shrink-0 text-accent">
+                      {h.icono}
+                    </Icon>
+                    <span>
+                      <span className="font-semibold">{h.titulo}</span> {h.hora}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

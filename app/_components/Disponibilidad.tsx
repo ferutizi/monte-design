@@ -15,15 +15,9 @@ export async function Disponibilidad() {
         >
           Fechas disponibles
         </h2>
-        <div className="flex flex-wrap gap-2.5 text-[15px]">
-          <span className="inline-flex items-center gap-2 px-4 py-2">
-            <span className="font-semibold">Check-in</span> desde las 14 h
-          </span>
-          <span className="inline-flex items-center gap-2 px-4 py-2">
-            <span className="font-semibold">Check-out</span> entre las 7 y las
-            10 h
-          </span>
-        </div>
+        <p className="m-0 text-base font-semibold text-accent">
+          Mínimo 5 noches
+        </p>
         {origen === "error" && (
           <p className="m-0 rounded-lg bg-accent/15 px-5 py-4 text-base text-ink">
             No pudimos actualizar el calendario. Escribinos para confirmar

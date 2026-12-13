@@ -16,7 +16,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: "Alquiler frente al mar en Monte Hermoso",
   description:
-    "Un departamento luminoso a pasos de la arena, con el mar a la vista y todo listo para descansar.",
+    "Un departamento luminoso a pasos de la arena y el mar, listo para que solo te ocupes de descansar.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
