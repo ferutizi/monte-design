@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { BotonDisponibilidad } from "./DialogoDisponibilidad";
 import { Disponibilidad } from "./Disponibilidad";
+import { Galeria, type Foto } from "./Galeria";
 
 const gutter = "px-[clamp(16px,4vw,56px)]";
 const sectionY = "py-[clamp(64px,9vw,128px)]";
@@ -77,38 +78,44 @@ const facts = [
   { title: "Wi‑Fi y cochera", text: "Aire acondicionado", icon: wifi },
 ];
 
-const gallery = [
-  {
-    src: "/fotos/balcon.jpg",
-    alt: "Living con sillón y balcón",
-    span: "sm:col-span-2 sm:row-span-2",
-  },
-  { src: "/fotos/cocina.jpg", alt: "Cocina equipada", span: "" },
-  { src: "/fotos/comedor.jpg", alt: "Mesa de comedor", span: "" },
-  {
-    src: "/fotos/dormitorio.jpg",
-    alt: "Dormitorio con cama doble",
-    span: "sm:col-span-2",
-    pos: "object-[center_70%]",
-  },
-  {
-    src: "/fotos/tv.jpg",
-    alt: "Living con TV y aire acondicionado",
-    span: "",
-    pos: "object-[center_55%]",
-  },
-  {
-    src: "/fotos/bano.jpg",
-    alt: "Baño completo",
-    span: "",
-    pos: "object-[center_60%]",
-  },
-  {
-    src: "/fotos/edificio.jpg",
-    alt: "Frente del edificio",
-    span: "sm:col-span-2",
-    pos: "object-[center_30%]",
-  },
+const f = (nombre: string, alt: string, w: number, h: number): Foto => ({
+  src: `/fotos/galeria/${nombre}.jpg`,
+  alt,
+  w,
+  h,
+});
+
+const gallery: Foto[][][] = [
+  [
+    [
+      f("vista-mar", "Vista al mar y la playa desde la ventana", 738, 1600),
+      f("living", "Living con TV y aire acondicionado", 1200, 1600),
+    ],
+    [f("comedor-cocina", "Comedor y cocina integrada", 1200, 1600)],
+  ],
+  [
+    [f("dormitorio", "Dormitorio con cama doble", 1600, 738)],
+    [
+      f(
+        "vista-mar-cocina",
+        "Vista al mar desde la ventana de la cocina",
+        640,
+        480,
+      ),
+    ],
+  ],
+  [
+    [f("cocina", "Cocina equipada", 640, 480)],
+    [
+      f("bano-lavatorio", "Baño con lavatorio y espejo", 900, 1600),
+      f("bano-banadera", "Baño con bañadera", 738, 1600),
+      f("hall-vista-mar", "Hall de entrada con vista al mar", 738, 1600),
+    ],
+  ],
+  [
+    [f("vista-balcon", "Vista desde el balcón contrafrente", 1600, 738)],
+    [f("cochera", "Cochera cubierta", 1600, 900)],
+  ],
 ];
 
 const amenities = [
@@ -195,9 +202,10 @@ const navLinks = [
   { href: "#ubicacion", label: "Ubicación" },
 ];
 
-// Link de WhatsApp: reemplazá el número (código de país + área + número, sin espacios ni +).
-// Ejemplo: https://wa.me/5492915551234
-const whatsappHref = "#reservar";
+// WhatsApp: 549 + característica + número (291 501-4500), con el mensaje ya escrito.
+const whatsappMensaje =
+  "Buen día, quiero reservar el departamento de Monte Hermoso, Costanera 687, para las fechas: ";
+const whatsappHref = `https://wa.me/5492915014500?text=${encodeURIComponent(whatsappMensaje)}`;
 
 /** "Escribir por WhatsApp" + "Consultar disponibilidad"; se usa en el hero y en la sección final. */
 function BotonesContacto({ className = "" }: { className?: string }) {
@@ -205,6 +213,8 @@ function BotonesContacto({ className = "" }: { className?: string }) {
     <div className={`flex flex-wrap gap-3 ${className}`}>
       <a
         href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
         className="inline-flex min-h-14 items-center gap-2.5 rounded-xl bg-accent px-[30px] py-[18px] text-[17px] font-bold text-ink no-underline hover:text-ink"
       >
         <svg
@@ -323,22 +333,7 @@ export function CasaMarea() {
               Mirá dónde te vas a despertar.
             </h2>
           </div>
-          <div className="grid auto-rows-[300px] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {gallery.map((g) => (
-              <div
-                key={g.src}
-                className={`relative overflow-hidden rounded-xl bg-[#E9E4DC] ${g.span}`}
-              >
-                <Image
-                  src={g.src}
-                  alt={g.alt}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className={`object-cover ${g.pos ?? "object-center"}`}
-                />
-              </div>
-            ))}
-          </div>
+          <Galeria filas={gallery} />
         </div>
       </section>
 
@@ -453,11 +448,11 @@ export function CasaMarea() {
         className={`relative flex min-h-[90vh] scroll-mt-6 items-center justify-center overflow-hidden bg-[#1C6E8C] py-[clamp(64px,8vw,120px)] text-center ${gutter}`}
       >
         <Image
-          src="/fotos/balcon.jpg"
+          src="/fotos/vista-mar-ventana.jpg"
           alt=""
           fill
           sizes="100vw"
-          className="object-cover"
+          className="object-cover object-[center_40%]"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-ink/45" />
         <div className="relative flex max-w-[980px] flex-col items-center gap-8 text-white">
@@ -485,6 +480,8 @@ export function CasaMarea() {
       {/* BOTON FLOTANTE DE WHATSAPP */}
       <a
         href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label="Escribir por WhatsApp"
         className="fixed right-[clamp(16px,3vw,32px)] bottom-[clamp(16px,3vw,32px)] z-40 flex size-16 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgba(11,42,58,.35)] transition-transform hover:scale-105 hover:text-white"
       >

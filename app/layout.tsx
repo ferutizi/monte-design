@@ -13,10 +13,34 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["400", "500", "600", "700"],
 });
 
+const titulo = "Alquiler frente al mar en Monte Hermoso";
+const descripcion =
+  "Un departamento luminoso a pasos de la arena y el mar, listo para que solo te ocupes de descansar.";
+
+// URL pública del sitio, para que las redes encuentren la imagen
+// (app/opengraph-image.jpg). Con dominio propio, cargar SITE_URL en el hosting
+// (ej. https://midominio.com); en Vercel sin dominio propio se usa su URL sola.
+const sitio =
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  title: "Alquiler frente al mar en Monte Hermoso",
-  description:
-    "Un departamento luminoso a pasos de la arena y el mar, listo para que solo te ocupes de descansar.",
+  metadataBase: new URL(sitio),
+  title: titulo,
+  description: descripcion,
+  openGraph: {
+    title: titulo,
+    description: descripcion,
+    type: "website",
+    locale: "es_AR",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: titulo,
+    description: descripcion,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
