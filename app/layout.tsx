@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
@@ -13,7 +14,7 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["400", "500", "600", "700"],
 });
 
-const titulo = "Alquiler frente al mar en Monte Hermoso";
+const titulo = "Alquiler Monte Hermoso";
 const descripcion =
   "Un departamento luminoso a pasos de la arena y el mar, listo para que solo te ocupes de descansar.";
 
@@ -49,7 +50,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       className={`${inter.variable} ${spaceGrotesk.variable} scroll-smooth antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

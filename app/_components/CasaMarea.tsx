@@ -109,7 +109,6 @@ const gallery: Foto[][][] = [
     [
       f("bano-lavatorio", "Baño con lavatorio y espejo", 900, 1600),
       f("bano-banadera", "Baño con bañadera", 738, 1600),
-      f("hall-vista-mar", "Hall de entrada con vista al mar", 738, 1600),
     ],
   ],
   [
