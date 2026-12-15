@@ -8,8 +8,6 @@ const gutter = "px-[clamp(16px,4vw,56px)]";
 const sectionY = "py-[clamp(64px,9vw,128px)]";
 const eyebrow =
   "m-0 text-sm font-semibold uppercase tracking-[.14em] text-muted";
-const h2 =
-  "m-0 font-display text-[clamp(36px,4.5vw,64px)] font-bold leading-none tracking-[-0.03em]";
 
 function Icon({
   children,
@@ -405,7 +403,7 @@ export function CasaMarea() {
         <div aria-hidden="true" className="absolute inset-0 bg-ink/45" />
         <div className="relative flex max-w-[980px] flex-col items-center gap-8 text-white">
           <p className="m-0 max-w-[560px] text-[clamp(17px,1.6vw,21px)] leading-normal text-white/90">
-            Escribinos y te respondemos en el día con disponibilidad y precio
+            Escribinos y te respondemos en el día la disponibilidad y precio
             final.
           </p>
           <BotonesContacto className="justify-center" />
