@@ -8,8 +8,6 @@ const gutter = "px-[clamp(16px,4vw,56px)]";
 const sectionY = "py-[clamp(64px,9vw,128px)]";
 const eyebrow =
   "m-0 text-sm font-semibold uppercase tracking-[.14em] text-muted";
-const h2 =
-  "m-0 font-display text-[clamp(36px,4.5vw,64px)] font-bold leading-none tracking-[-0.03em]";
 
 function Icon({
   children,
@@ -42,41 +40,6 @@ const wifi = (
     <circle cx="12" cy="18.5" r="1" />
   </>
 );
-
-const facts = [
-  {
-    title: "A pasos del mar",
-    text: "Cruzás y estás en la playa",
-    icon: (
-      <>
-        <path d="M3 18c2 0 2-1.5 4.5-1.5S9.5 18 12 18s2-1.5 4.5-1.5S19 18 21 18" />
-        <path d="M12 4v9M8 8l4-4 4 4" />
-      </>
-    ),
-  },
-  {
-    title: "Hasta 3 huéspedes",
-    text: "1 dormitorio · 1 baño",
-    icon: (
-      <>
-        <circle cx="9" cy="8" r="3" />
-        <circle cx="17" cy="9" r="2.5" />
-        <path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5M15 14.5c3 0 6 1.4 6 4.5" />
-      </>
-    ),
-  },
-  {
-    title: "Vista lateral al mar",
-    text: "Y balcón con vista abierta",
-    icon: (
-      <>
-        <rect x="3" y="5" width="18" height="12" rx="1" />
-        <path d="M3 13h18M8 21h8" />
-      </>
-    ),
-  },
-  { title: "Wi‑Fi y cochera", text: "Aire acondicionado", icon: wifi },
-];
 
 const f = (nombre: string, alt: string, w: number, h: number): Foto => ({
   src: `/fotos/galeria/${nombre}.jpg`,
@@ -164,6 +127,15 @@ const amenities = [
     ),
   },
   {
+    label: "Heladera con freezer",
+    icon: (
+      <>
+        <rect x="6" y="2.5" width="12" height="19" rx="2" />
+        <path d="M6 9h12M9 5.5v1.5M9 12v3" />
+      </>
+    ),
+  },
+  {
     label: "No incluye ropa blanca",
     icon: <path d="M3 10h18v8H3zM6 10V6h12v4" />,
     // Empieza fila nueva para quedar junto a "No se aceptan mascotas".
@@ -206,7 +178,7 @@ const whatsappMensaje =
   "Buen día, quiero reservar el departamento de Monte Hermoso, Costanera 687, para las fechas: ";
 const whatsappHref = `https://wa.me/5492915014500?text=${encodeURIComponent(whatsappMensaje)}`;
 
-/** "Escribir por WhatsApp" + "Consultar disponibilidad"; se usa en el hero y en la sección final. */
+/** "Reservas por WhatsApp" + "Consultar disponibilidad"; se usa en el hero y en la sección final. */
 function BotonesContacto({ className = "" }: { className?: string }) {
   return (
     <div className={`flex flex-wrap gap-3 ${className}`}>
@@ -227,7 +199,7 @@ function BotonesContacto({ className = "" }: { className?: string }) {
         >
           <path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" />
         </svg>
-        Escribir por WhatsApp
+        Reservar por WhatsApp
       </a>
       <BotonDisponibilidad className="inline-flex min-h-14 items-center rounded-xl border-[1.5px] border-solid border-white/80 bg-transparent px-[30px] py-[18px] text-[17px] font-semibold text-white">
         Consultar disponibilidad
@@ -307,30 +279,20 @@ export function CasaMarea() {
         </div>
       </header>
 
-      {/* FACTS STRIP */}
-      <section className={`bg-ink py-7 text-white ${gutter}`}>
-        <div className="mx-auto grid max-w-[1328px] grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-5">
-          {facts.map((f) => (
-            <div key={f.title} className="flex items-center gap-3.5">
-              <Icon size={26}>{f.icon}</Icon>
-              <div>
-                <div className="font-display text-xl font-semibold">
-                  {f.title}
-                </div>
-                <div className="text-sm text-mist">{f.text}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* GALLERY */}
       <section id="galeria" className={`${sectionY} ${gutter}`}>
         <div className="mx-auto flex max-w-[1328px] flex-col gap-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="m-0 max-w-[820px] font-display text-[clamp(40px,6vw,88px)] font-bold leading-[.95] tracking-[-0.035em]">
-              Mirá dónde te vas a despertar.
-            </h2>
+            <div className="flex max-w-[820px] flex-col gap-4 text-lg leading-[1.65] text-body">
+              <p className="m-0">
+                Está ubicado en edificio frente al mar, a cuatro cuadras del
+                centro, con restaurantes, paradores y servicios a su alrededor.
+              </p>
+              <p className="m-0">
+                Equipado para tres personas, posee vista lateral al mar, balcón
+                y cochera.
+              </p>
+            </div>
           </div>
           <Galeria filas={gallery} />
         </div>
@@ -338,8 +300,9 @@ export function CasaMarea() {
 
       {/* EL DEPARTAMENTO */}
       <section id="depto" className={`bg-white ${sectionY} ${gutter}`}>
-        <div className="mx-auto flex max-w-[1328px] flex-wrap items-center gap-[clamp(32px,5vw,80px)]">
-          <div className="relative min-h-[640px] flex-[1_1_520px] overflow-hidden rounded-2xl bg-[#E9E4DC]">
+        {/* En desktop la foto mide al menos 380px de alto y la lista se centra al lado; apilado, va en 4:3. */}
+        <div className="mx-auto grid max-w-[1328px] items-stretch gap-[clamp(32px,5vw,80px)] lg:grid-cols-2">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#E9E4DC] lg:aspect-auto lg:min-h-[380px]">
             <Image
               src="/fotos/living.jpg"
               alt="Living comedor con sillón turquesa y salida al balcón"
@@ -348,13 +311,7 @@ export function CasaMarea() {
               className="object-cover object-[center_60%]"
             />
           </div>
-          <div className="flex flex-[1_1_420px] flex-col gap-7">
-            <p className={eyebrow}>El departamento</p>
-            <h2 className={h2}>Luz, brisa y el mar a la vista.</h2>
-            <p className="m-0 text-lg leading-[1.65] text-body">
-              Muy luminoso, con vista lateral al mar. Está sobre la Costanera, a
-              pasos de la playa y a cinco minutos del centro caminando.
-            </p>
+          <div className="flex flex-col justify-center gap-7">
             <div className="flex flex-col gap-[18px]">
               <ul className="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-[18px] p-0 text-base font-medium">
                 {amenities.map((a) => (
@@ -401,21 +358,11 @@ export function CasaMarea() {
         </div>
       </section>
 
-      {/* FULL-BLEED QUOTE */}
-      <section
-        className={`flex items-end bg-ink py-[clamp(64px,9vw,140px)] ${gutter}`}
-      >
-        <p className="m-0 mx-auto w-full max-w-[1328px] font-display text-[clamp(40px,7vw,112px)] font-semibold leading-[.95] tracking-[-0.04em] text-white">
-          Despertate con el sonido de las olas.
-        </p>
-      </section>
-
       {/* UBICACION */}
       <section id="ubicacion" className={`${sectionY} ${gutter}`}>
         <div className="mx-auto flex max-w-[1328px] flex-wrap-reverse items-center gap-[clamp(32px,5vw,80px)]">
           <div className="flex flex-[1_1_420px] flex-col gap-7">
             <p className={eyebrow}>Ubicación</p>
-            <h2 className={h2}>Todo cerca. Sobre todo, el mar.</h2>
             <div className="flex flex-col border-b border-line">
               {distances.map((d) => (
                 <div
@@ -455,11 +402,8 @@ export function CasaMarea() {
         />
         <div aria-hidden="true" className="absolute inset-0 bg-ink/45" />
         <div className="relative flex max-w-[980px] flex-col items-center gap-8 text-white">
-          <h2 className="m-0 font-display text-[clamp(48px,9vw,136px)] font-bold leading-[.9] tracking-[-0.045em]">
-            Las fechas de verano vuelan.
-          </h2>
           <p className="m-0 max-w-[560px] text-[clamp(17px,1.6vw,21px)] leading-normal text-white/90">
-            Escribinos y te respondemos en el día con disponibilidad y precio
+            Escribinos y te respondemos en el día la disponibilidad y precio
             final.
           </p>
           <BotonesContacto className="justify-center" />
@@ -481,7 +425,7 @@ export function CasaMarea() {
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Escribir por WhatsApp"
+        aria-label="Reservar por WhatsApp"
         className="fixed right-[clamp(16px,3vw,32px)] bottom-[clamp(16px,3vw,32px)] z-40 flex size-16 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgba(11,42,58,.35)] transition-transform hover:scale-105 hover:text-white"
       >
         <svg

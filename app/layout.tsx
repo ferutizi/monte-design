@@ -17,7 +17,7 @@ const spaceGrotesk = Space_Grotesk({
 
 const titulo = "Alquiler Monte Hermoso";
 const descripcion =
-  "Alquiler de un departamento luminoso en Monte Hermoso, a pasos de la arena y el mar, listo para que solo te ocupes de descansar.";
+  "Alquiler de un departamento luminoso en Monte Hermoso, a pasos de la arena y el mar, listo para que sólo te ocupes de descansar.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(sitio),
