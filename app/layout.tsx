@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { sitio } from "./_lib/sitio";
 import "./globals.css";
 
 const inter = Inter({
@@ -16,25 +17,18 @@ const spaceGrotesk = Space_Grotesk({
 
 const titulo = "Alquiler Monte Hermoso";
 const descripcion =
-  "Un departamento luminoso a pasos de la arena y el mar, listo para que solo te ocupes de descansar.";
-
-// URL pública del sitio, para que las redes encuentren la imagen
-// (app/opengraph-image.jpg). Con dominio propio, cargar SITE_URL en el hosting
-// (ej. https://midominio.com); en Vercel sin dominio propio se usa su URL sola.
-const sitio =
-  process.env.SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+  "Alquiler de un departamento luminoso en Monte Hermoso, a pasos de la arena y el mar, listo para que solo te ocupes de descansar.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(sitio),
   title: titulo,
   description: descripcion,
+  alternates: { canonical: "/" },
   openGraph: {
     title: titulo,
     description: descripcion,
     type: "website",
+    url: "/",
     locale: "es_AR",
   },
   twitter: {
