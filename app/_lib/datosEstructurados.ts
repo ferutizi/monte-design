@@ -16,15 +16,18 @@ const fotos = [
   "cochera",
 ].map((nombre) => `${sitio}/fotos/galeria/${nombre}.jpg`);
 
-const comodidad = (name: string) => ({
+// Los nombres y valores tienen que ser los de la lista de Google, en inglés:
+// https://developers.google.com/search/docs/appearance/structured-data/vacation-rental
+const comodidad = (name: string, value: true | string = true) => ({
   "@type": "LocationFeatureSpecification",
   name,
-  value: true,
+  value,
 });
 
 export const alquilerVacacional = {
   "@context": "https://schema.org",
   "@type": "VacationRental",
+  additionalType: "Apartment",
   "@id": `${sitio}/#alquiler`,
   identifier: "costanera-687",
   name: "Alquiler Monte Hermoso · Departamento frente al mar",
@@ -50,8 +53,8 @@ export const alquilerVacacional = {
   },
   telephone: "+5492915014500",
   priceRange: "Aprox. $150.000 ARS por noche",
-  checkinTime: "14:00",
-  checkoutTime: "10:00",
+  checkinTime: "14:00:00-03:00",
+  checkoutTime: "10:00:00-03:00",
   petsAllowed: false,
   knowsLanguage: "es",
   containsPlace: {
@@ -59,7 +62,7 @@ export const alquilerVacacional = {
     additionalType: "EntirePlace",
     numberOfBedrooms: 1,
     numberOfBathroomsTotal: 1,
-    occupancy: { "@type": "QuantitativeValue", maxValue: 3 },
+    occupancy: { "@type": "QuantitativeValue", value: 3 },
     amenityFeature: [
       comodidad("ac"),
       comodidad("wifi"),
@@ -67,18 +70,8 @@ export const alquilerVacacional = {
       comodidad("tv"),
       comodidad("balcony"),
       comodidad("outdoorGrill"),
-      comodidad("parkingType"),
+      comodidad("parkingType", "Free"),
       comodidad("beachAccess"),
-      comodidad("oceanView"),
     ],
-  },
-  makesOffer: {
-    "@type": "Offer",
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: 150000,
-      priceCurrency: "ARS",
-      unitCode: "DAY",
-    },
   },
 };
